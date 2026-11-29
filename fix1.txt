@@ -1,0 +1,6 @@
++revisaras el proyecto tiendaVirtual, y crearas una similar, sacandole lo que necesites de usuarios, pero dejando las funciones basicas
+para que la pagina pueda publicarse en github pages. 
+
+
++vas a documentar todo, crear un archiuvo "claude.txt", para dejarte una memoria del proyecto para luego hacer cambios
+en otras sesiones. vas a comentar el codigo, para futuros cambios.

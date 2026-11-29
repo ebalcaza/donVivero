@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef9c3"/><stop offset="1" stop-color="#65a30d"/></linearGradient></defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <rect x="185" y="210" width="30" height="120" fill="#78350f"/><circle cx="200" cy="160" r="90" fill="#4d7c0f"/><circle cx="170" cy="140" r="14" fill="#facc15"/><circle cx="230" cy="175" r="14" fill="#facc15"/><circle cx="200" cy="110" r="14" fill="#facc15"/>
+  <text x="200" y="360" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#ffffff" opacity="0.9">Limonero</text>
+</svg>

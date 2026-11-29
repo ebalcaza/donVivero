@@ -1,0 +1,119 @@
+================================================================================
+ MEMORIA DEL PROYECTO PARA CLAUDE  —  tiendaGITHUB
+ (Leer esto primero en cada sesión nueva. Mantenerlo actualizado al cambiar algo.)
+================================================================================
+
+IDIOMA: trabajar SIEMPRE en español (respuestas, comentarios de código, docs).
+
+--------------------------------------------------------------------------------
+1. QUÉ ES
+--------------------------------------------------------------------------------
+Versión ESTÁTICA (sin backend) de ../tiendaVirtual, pensada para publicarse
+gratis en GitHub Pages. Origen del pedido: fix1.txt.
+
+tiendaVirtual (original) = React + NestJS + PostgreSQL + MinIO + Docker, con
+usuarios, login, foro, chat, comentarios, votos y panel admin.
+
+tiendaGITHUB (este) = solo el frontend React, con los datos en un archivo JSON.
+
+SE QUITÓ (necesitan servidor): login/registro, usuarios y roles, foro "Comenta
+tu experiencia", chat con el admin, comentarios y votos (pulgares) de
+productos, perfil, panel admin con base de datos, subida de imágenes a MinIO.
+Por eso también se quitó el orden "Más valorados".
+
+SE MANTUVO: catálogo en cards, filtro por tipo/subtipo (árbol recursivo, incluye
+descendientes), búsqueda (sin acentos), orden, paginación con cantidad por
+página, detalle con galería, compra por WhatsApp (wa.me con mensaje), marca "No
+disponible", imagen genérica, 5 temas (claro/oscuro-verde/verde/azul/rojo) con
+degradés, navbar superior + lateral, modales de resultado y confirmación,
+responsive, nombre y logo configurables.
+
+CAMBIÓ:
+- Favoritos: en localStorage del visitante (sin cuenta). Corazón en las cards.
+- Panel admin -> "Editor del catálogo" (#/editor): edita un BORRADOR en
+  localStorage y exporta tienda.json. Sin contraseña a propósito (no publica
+  nada: lo que se edita queda en ese navegador).
+- Imágenes: Cloudinary (pedido del usuario) o archivos en public/img.
+
+--------------------------------------------------------------------------------
+2. STACK Y COMANDOS
+--------------------------------------------------------------------------------
+React 18 + Vite 6 + TypeScript (strict) + Tailwind 3 + react-router-dom 6.
+  npm install        instalar
+  npm run dev        desarrollo en http://localhost:5173
+  npm run build      typecheck + build a dist/ (SIEMPRE correrlo tras cambios)
+  npm run preview    servir dist/
+Deploy: .github/workflows/deploy.yml (push a main -> GitHub Pages).
+  Requiere en GitHub: Settings → Pages → Source = "GitHub Actions".
+
+DECISIONES CLAVE PARA GITHUB PAGES (no romper):
+- vite.config.ts: base './'  (rutas relativas, funciona en /repo/ o raíz).
+- HashRouter (URLs #/...) porque Pages no reescribe rutas a index.html.
+- Rutas de archivos en el JSON SIN "/" inicial (img/x.jpg). utils/format.ts
+  assetUrl() las resuelve con import.meta.env.BASE_URL y quita "/" inicial.
+- fetch del JSON con cache 'no-cache' para ver cambios recién publicados.
+
+--------------------------------------------------------------------------------
+3. MAPA DE ARCHIVOS
+--------------------------------------------------------------------------------
+public/data/tienda.json   ← LOS DATOS (config, categorias planas, productos)
+public/img/               imágenes de ejemplo (SVG) / fotos locales
+public/placeholder.svg    imagen genérica; favicon.svg ícono por defecto
+src/types.ts              modelo (Catalog, StoreConfig, Category, Product)
+src/data/catalogRepository.ts  REPOSITORY: carga JSON, normaliza, borrador
+                          localStorage ('tienda.borrador'), serializa
+src/data/queries.ts       funciones puras: árbol, ruta, descendientes,
+                          filtrar/buscar, ordenar (STRATEGY: SORTERS), paginar
+src/data/cloudinary.ts    subida unsigned a Cloudinary; config en localStorage
+                          ('tienda.cloudinary'), NUNCA en tienda.json
+src/context/CatalogContext.tsx   PROVIDER: catalog = borrador ?? publicado;
+                          tree; saveDraft/discardDraft; título y favicon
+src/context/FavoritesContext.tsx favoritos ('tienda.favoritos')
+src/context/ModalContext.tsx     notify/confirm/notifyError por promesas (cola)
+src/context/ThemeContext.tsx     tema en data-theme del <html> ('tienda.theme')
+src/themes/themes.ts + src/index.css  temas (variables CSS) y clases .card .btn...
+src/hooks/usePagination.ts       paginación en memoria, reset al cambiar filtros
+src/components/           Modal, Feedback, Pagination, ProductCard, Icons,
+                          ThemeSelector, layout/(Layout, TopNavbar, Sidebar)
+src/pages/                HomePage, ProductDetailPage, FavoritesPage, NotFound
+src/pages/editor/         EditorPage (pestañas, exportar/importar/descartar),
+                          EditorProducts, EditorProductFormPage, ImagesField,
+                          EditorCategories, EditorConfig
+src/App.tsx               rutas; main.tsx providers + HashRouter
+docs/                     ARQUITECTURA.md, MANUAL_DE_USUARIO.md
+
+Copiados casi sin cambios de tiendaVirtual/frontend: Modal, Feedback,
+Pagination, ThemeSelector, ThemeContext, themes.ts, index.css, tailwind.config.
+
+--------------------------------------------------------------------------------
+4. DATOS (tienda.json)
+--------------------------------------------------------------------------------
+config:  nombreTienda, whatsappNumero (solo dígitos, ej 5491100000000 de
+         ejemplo — HAY QUE CAMBIARLO por el real), logoUrl|null, bienvenida
+categorias: [{id, nombre, parentId|null}]  (lista plana; árbol en memoria)
+productos:  [{id, titulo, descripcion, precio, disponible, categoriaId|null,
+              imagenes: string[], fecha 'AAAA-MM-DD'}]
+Campo nuevo => types.ts + normalizeCatalog() + (opcional) formulario editor.
+Integridad: no se borra una categoría con subtipos o productos (editor).
+
+--------------------------------------------------------------------------------
+5. CLOUDINARY
+--------------------------------------------------------------------------------
+utils/format.ts cloudinaryUrl(): si la URL es res.cloudinary.com/.../image/
+upload/ sin transformación, inserta f_auto,q_auto,w_<ancho> (IMG_THUMB=600
+cards, IMG_FULL=1400 detalle, 200 miniaturas del editor). Si ya trae
+transformación, se respeta. productImage(imagenes, i, ancho) la aplica.
+
+--------------------------------------------------------------------------------
+6. PENDIENTES / IDEAS
+--------------------------------------------------------------------------------
+- Reemplazar el número de WhatsApp de ejemplo y los productos de muestra.
+- El proyecto aún no es repositorio git (falta git init + crear repo en GitHub).
+- Ideas: dominio propio (archivo public/CNAME), tests de queries.ts (vitest),
+  publicar directo desde el editor vía API de GitHub (requiere token).
+
+--------------------------------------------------------------------------------
+7. HISTORIAL DE CAMBIOS
+--------------------------------------------------------------------------------
+2026-11-29  fix1: creación del proyecto a partir de tiendaVirtual; Cloudinary
+            para imágenes (pedido durante la sesión); documentación.

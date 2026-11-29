@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0e7ff"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <path d="M130 150h140l-15 170h-110z" fill="#f8fafc"/><rect x="120" y="130" width="160" height="28" rx="8" fill="#e2e8f0"/><path d="M135 220h130" stroke="#6366f1" stroke-width="10"/>
+  <text x="200" y="360" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="#ffffff" opacity="0.9">Maceta cerámica</text>
+</svg>
