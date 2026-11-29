@@ -43,6 +43,8 @@ React 18 + Vite 6 + TypeScript (strict) + Tailwind 3 + react-router-dom 6.
   npm run dev        desarrollo en http://localhost:5173
   npm run build      typecheck + build a dist/ (SIEMPRE correrlo tras cambios)
   npm run preview    servir dist/
+Repositorio: https://github.com/ebalcaza/donVivero  (rama main)
+Sitio:       https://ebalcaza.github.io/donVivero/
 Deploy: .github/workflows/deploy.yml (push a main -> GitHub Pages).
   Requiere en GitHub: Settings → Pages → Source = "GitHub Actions".
 
@@ -108,7 +110,7 @@ transformación, se respeta. productImage(imagenes, i, ancho) la aplica.
 6. PENDIENTES / IDEAS
 --------------------------------------------------------------------------------
 - Reemplazar el número de WhatsApp de ejemplo y los productos de muestra.
-- El proyecto aún no es repositorio git (falta git init + crear repo en GitHub).
+- Activar en GitHub: Settings → Pages → Source = "GitHub Actions" (si no se hizo).
 - Ideas: dominio propio (archivo public/CNAME), tests de queries.ts (vitest),
   publicar directo desde el editor vía API de GitHub (requiere token).
 
@@ -117,3 +119,4 @@ transformación, se respeta. productImage(imagenes, i, ancho) la aplica.
 --------------------------------------------------------------------------------
 2026-11-29  fix1: creación del proyecto a partir de tiendaVirtual; Cloudinary
             para imágenes (pedido durante la sesión); documentación.
+2026-11-29  git init y primer push a github.com/ebalcaza/donVivero.
