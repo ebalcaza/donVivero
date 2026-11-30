@@ -3,7 +3,7 @@
   "config": {
     "nombreTienda": "DonVivero",
     "whatsappNumero": "5491123674348",
-    "logoUrl": null,
+    "logoUrl": "logo.svg",
     "bienvenida": "Elegí tu producto y coordiná la compra por WhatsApp con nuestro vendedor."
   },
   "categorias": [
