@@ -1,70 +1,44 @@
 {
   "version": 1,
   "config": {
-    "nombreTienda": "Tienda Virtual",
-    "whatsappNumero": "5491100000000",
+    "nombreTienda": "DonVivero",
+    "whatsappNumero": "5491123674348",
     "logoUrl": null,
     "bienvenida": "Elegí tu producto y coordiná la compra por WhatsApp con nuestro vendedor."
   },
   "categorias": [
-    { "id": 1, "nombre": "Plantas", "parentId": null },
-    { "id": 2, "nombre": "Cactus", "parentId": 1 },
-    { "id": 3, "nombre": "Árboles", "parentId": 1 },
-    { "id": 4, "nombre": "Echinopsis", "parentId": 2 },
-    { "id": 5, "nombre": "Cerezo", "parentId": 3 },
-    { "id": 6, "nombre": "Macetas", "parentId": null }
-  ],
-  "productos": [
     {
       "id": 1,
-      "titulo": "Echinopsis en flor",
-      "descripcion": "Cactus Echinopsis de 15 cm con pimpollo.\nIdeal para interiores luminosos. Riego cada 15 días.",
-      "precio": 8500,
-      "disponible": true,
-      "categoriaId": 4,
-      "imagenes": ["img/cactus-1.svg"],
-      "fecha": "2026-11-20"
+      "nombre": "Plantas",
+      "parentId": null
     },
     {
       "id": 2,
-      "titulo": "Cactus bola dorado",
-      "descripcion": "Echinocactus grusonii de 10 cm. Muy resistente, pleno sol.",
-      "precio": 6200,
-      "disponible": true,
-      "categoriaId": 2,
-      "imagenes": ["img/cactus-2.svg"],
-      "fecha": "2026-11-18"
-    },
-    {
-      "id": 3,
-      "titulo": "Cerezo japonés",
-      "descripcion": "Plantín de cerezo ornamental (Prunus serrulata) de 1 metro, en bolsa.",
-      "precio": 32000,
-      "disponible": true,
-      "categoriaId": 5,
-      "imagenes": ["img/cerezo-1.svg", "img/limonero-1.svg"],
-      "fecha": "2026-11-10"
+      "nombre": "Cactus",
+      "parentId": 1
     },
     {
       "id": 4,
-      "titulo": "Limonero 4 estaciones",
-      "descripcion": "Limonero injertado de 80 cm. Produce todo el año.",
-      "precio": 27500,
-      "disponible": false,
-      "categoriaId": 3,
-      "imagenes": ["img/limonero-1.svg"],
-      "fecha": "2026-11-05"
+      "nombre": "Echinopsis",
+      "parentId": 2
     },
     {
-      "id": 5,
-      "titulo": "Maceta de barro N°20",
-      "descripcion": "Maceta de barro cocido de 20 cm de diámetro, con agujero de drenaje.",
-      "precio": 3500,
-      "disponible": true,
-      "categoriaId": 6,
-      "imagenes": ["img/maceta-1.svg"],
-      "fecha": "2026-10-28"
+      "id": 6,
+      "nombre": "Macetas",
+      "parentId": null
     },
+    {
+      "id": 7,
+      "nombre": "Suculentas",
+      "parentId": 1
+    },
+    {
+      "id": 8,
+      "nombre": "Arboles",
+      "parentId": null
+    }
+  ],
+  "productos": [
     {
       "id": 6,
       "titulo": "Maceta de cerámica esmaltada",
@@ -72,7 +46,9 @@
       "precio": 5900,
       "disponible": true,
       "categoriaId": 6,
-      "imagenes": ["img/maceta-2.svg"],
+      "imagenes": [
+        "img/maceta-2.svg"
+      ],
       "fecha": "2026-10-25"
     },
     {
@@ -80,10 +56,64 @@
       "titulo": "Combo suculentas x3",
       "descripcion": "Tres suculentas surtidas en macetas de 8 cm. (Producto sin foto: se muestra la imagen genérica.)",
       "precio": 7800,
-      "disponible": true,
+      "disponible": false,
       "categoriaId": 1,
       "imagenes": [],
       "fecha": "2026-10-20"
+    },
+    {
+      "id": 8,
+      "titulo": "Cactus varios",
+      "descripcion": "Mediano $3000\nChico $2000",
+      "precio": 3000,
+      "disponible": true,
+      "categoriaId": 2,
+      "imagenes": [
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007892/viv2.jpg",
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007893/Viv1.jpg",
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007258/IMG_20261129_200013_293.webp"
+      ],
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": 9,
+      "titulo": "Suculentas varias",
+      "descripcion": "Chica #2500\nMediana $3500",
+      "precio": 3500,
+      "disponible": true,
+      "categoriaId": 7,
+      "imagenes": [
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007895/viv3.jpg",
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007260/IMG_20261129_200304_695.webp",
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007385/IMG_20261129_200309_545.webp",
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007388/IMG_20261129_200321_381.webp",
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007391/IMG_20261129_200317_421.webp"
+      ],
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": 10,
+      "titulo": "Cactus grande",
+      "descripcion": "Cactus grande espinas grandes.",
+      "precio": 2500,
+      "disponible": true,
+      "categoriaId": 4,
+      "imagenes": [
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007133/IMG_20261129_193216_255.webp"
+      ],
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": 11,
+      "titulo": "Monedita",
+      "descripcion": "Moneda/Monedita. \nTamaño grande",
+      "precio": 3000,
+      "disponible": true,
+      "categoriaId": 1,
+      "imagenes": [
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007896/viv4.webp"
+      ],
+      "fecha": "2026-11-30"
     }
   ]
 }
