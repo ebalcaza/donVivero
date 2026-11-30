@@ -96,7 +96,7 @@ donVivAdmin/index.html    página HTML del editor (noindex). Segunda entrada en
                           vite.config.ts build.rollupOptions.input.admin
 src/App.tsx               rutas; main.tsx providers + HashRouter
 docs/                     ARQUITECTURA.md, MANUAL_DE_USUARIO.md, GUIA_DE_EDICION.md
-                          (guía paso a paso del editor para el dueño; actualizarla
+                          (guía del editor: SOLO LOCAL, en .gitignore, no subirla; actualizarla
                           si cambia el editor o el flujo de publicación)
 
 Copiados casi sin cambios de tiendaVirtual/frontend: Modal, Feedback,
@@ -139,3 +139,4 @@ transformación, se respeta. productImage(imagenes, i, ancho) la aplica.
 2026-11-30  Editor movido a página propia donVivAdmin/ (pedido: acceder online,
             URL que solo conoce el dueño). Sin enlaces desde la tienda; noindex.
 2026-11-30  docs/GUIA_DE_EDICION.md: guía completa de edición y publicación.
+2026-11-30  GUIA_DE_EDICION.md quitada del repo (queda solo local, .gitignore).

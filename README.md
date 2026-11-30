@@ -21,7 +21,7 @@ El editor es una página aparte, **sin enlaces desde la tienda**: https://ebalca
 3. Tocar **Exportar tienda.json** y subirlo a `public/data/tienda.json` del repositorio (desde la web de GitHub o con `git push`).
 4. GitHub Actions publica el sitio solo.
 
-**Guía completa de edición:** [docs/GUIA_DE_EDICION.md](docs/GUIA_DE_EDICION.md). Manual general: [docs/MANUAL_DE_USUARIO.md](docs/MANUAL_DE_USUARIO.md).
+Paso a paso completo: [docs/MANUAL_DE_USUARIO.md](docs/MANUAL_DE_USUARIO.md).
 
 ## Stack
 
