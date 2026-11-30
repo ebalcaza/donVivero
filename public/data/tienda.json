@@ -44,7 +44,7 @@
       "titulo": "Maceta de cerámica esmaltada",
       "descripcion": "Maceta blanca esmaltada de 14 cm con detalle azul.",
       "precio": 5900,
-      "disponible": true,
+      "disponible": false,
       "categoriaId": 6,
       "imagenes": [
         "img/maceta-2.svg"
