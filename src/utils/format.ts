@@ -21,12 +21,12 @@ export function today(): string {
 
 /**
  * Raíz del sitio, válida tanto para la tienda (index.html) como para el editor
- * (donVivAdmin/index.html), que está UN NIVEL más abajo.
+ * (en una subcarpeta), que está UN NIVEL más abajo.
  *  - En producción el JS compilado vive en <raíz>/assets/, así que la raíz es
  *    la carpeta padre del propio archivo JS (import.meta.url).
  *  - En desarrollo (npm run dev) Vite sirve todo desde "/".
- * No se usa BASE_URL ('./') porque es relativo a la PÁGINA: desde donVivAdmin/
- * apuntaría a donVivAdmin/data/... y fallaría.
+ * No se usa BASE_URL ('./') porque es relativo a la PÁGINA: desde la
+ * subcarpeta del editor apuntaría a <subcarpeta>/data/... y fallaría.
  */
 const SITE_ROOT = import.meta.env.DEV ? '/' : new URL(/* @vite-ignore */ '../', import.meta.url).href;
 

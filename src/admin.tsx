@@ -8,7 +8,7 @@ import './index.css';
 import { AdminApp } from './pages/editor/AdminApp';
 
 /*
- * Punto de entrada del EDITOR (donVivAdmin/index.html). Es una aplicación
+ * Punto de entrada del EDITOR (página propia, ver vite.config.ts). Es una aplicación
  * aparte de la tienda: comparte componentes, temas y datos, pero la tienda
  * pública (main.tsx) no importa nada del editor.
  * Usa los mismos providers excepto favoritos (el editor no los necesita).

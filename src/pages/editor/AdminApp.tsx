@@ -10,10 +10,10 @@ import { EditorPage } from './EditorPage';
 import { EditorProductFormPage } from './EditorProductFormPage';
 
 /**
- * Aplicación del editor (donVivAdmin/). Rutas internas (con hash):
- *   donVivAdmin/#/                  pestañas: productos, tipos, configuración
- *   donVivAdmin/#/producto/nuevo    alta de producto
- *   donVivAdmin/#/producto/:id      edición de producto
+ * Aplicación del editor. Rutas internas (con hash):
+ *   #/                  pestañas: productos, tipos, configuración
+ *   #/producto/nuevo    alta de producto
+ *   #/producto/:id      edición de producto
  */
 export function AdminApp() {
   const { catalog, loading, error } = useCatalog();
@@ -35,7 +35,7 @@ export function AdminApp() {
           <span className="truncate font-bold">{nombre ?? 'Tienda'} · Editor</span>
           <div className="ml-auto flex items-center gap-1">
             <ThemeSelector />
-            {/* "../" = la tienda pública (carpeta padre de donVivAdmin/). Se abre en otra pestaña para previsualizar. */}
+            {/* "../" = la tienda pública (carpeta padre del editor). Se abre en otra pestaña para previsualizar. */}
             <a href="../" target="_blank" rel="noopener" className="btn-ghost">
               Ver tienda
             </a>

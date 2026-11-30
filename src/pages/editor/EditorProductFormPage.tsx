@@ -8,7 +8,7 @@ import type { Product } from '../../types';
 import { today } from '../../utils/format';
 import { ImagesField } from './ImagesField';
 
-/** Alta (donVivAdmin/#/producto/nuevo) y edición (donVivAdmin/#/producto/:id) de un producto. */
+/** Alta (#/producto/nuevo) y edición (#/producto/:id) de un producto. */
 export function EditorProductFormPage() {
   const params = useParams();
   const isNew = params.id === 'nuevo';

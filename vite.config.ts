@@ -22,8 +22,7 @@ export default defineConfig({
        * Dos páginas independientes:
        *  - main:  la tienda pública (index.html → src/main.tsx).
        *  - admin: el Editor del catálogo, solo para el dueño
-       *           (donVivAdmin/index.html → src/admin.tsx).
-       *           Se publica en <sitio>/donVivAdmin/ y no está enlazado.
+       *           (→ src/admin.tsx). No está enlazado desde la tienda.
        */
       input: {
         main: 'index.html',

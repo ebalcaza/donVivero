@@ -19,8 +19,7 @@ export function ScrollToTop() {
  *   #/productos/:id   detalle + compra por WhatsApp
  *   #/favoritos       favoritos guardados en el navegador
  *
- * El Editor del catálogo NO está aquí: es otra página (donVivAdmin/index.html,
- * entrada src/admin.tsx) y este paquete no lo importa ni lo enlaza.
+ * El Editor del catálogo NO está aquí: es otra página (entrada src/admin.tsx) y este paquete no lo importa ni lo enlaza.
  */
 export default function App() {
   return (

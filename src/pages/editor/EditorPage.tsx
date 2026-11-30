@@ -18,9 +18,9 @@ import { EditorProducts } from './EditorProducts';
  *      (y se previsualiza en la tienda, con un aviso arriba).
  *   2. "Exportar tienda.json" descarga el archivo.
  *   3. Ese archivo se sube al repositorio en public/data/tienda.json y GitHub
- *      Actions vuelve a publicar el sitio (ver docs/MANUAL_DE_USUARIO.md).
+ *      Actions vuelve a publicar el sitio.
  *
- * Vive en una PÁGINA APARTE (donVivAdmin/, entrada src/admin.tsx) que la
+ * Vive en una PÁGINA APARTE (entrada src/admin.tsx) que la
  * tienda no enlaza; solo el dueño conoce la dirección (ver AdminApp.tsx).
  * ============================================================================
  */

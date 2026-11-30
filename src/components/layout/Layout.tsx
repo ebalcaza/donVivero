@@ -26,7 +26,7 @@ export function Layout() {
       </main>
       <footer className="py-6 text-center text-xs text-muted">
         {catalog?.config.nombreTienda} · {new Date().getFullYear()}
-        {/* Sin enlace al editor a propósito: su dirección (donVivAdmin/) solo la conoce el dueño. */}
+        {/* Sin enlace al editor a propósito: su dirección solo la conoce el dueño. */}
       </footer>
     </div>
   );

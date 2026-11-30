@@ -6,3 +6,6 @@ dist/
 
 # Guía de edición: solo en la computadora del dueño (no se sube a GitHub)
 docs/GUIA_DE_EDICION.md
+# Documentación con la dirección del editor y memoria del proyecto: solo locales
+docs/
+claude.txt
