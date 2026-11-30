@@ -31,8 +31,13 @@ responsive, nombre y logo configurables.
 CAMBIÓ:
 - Favoritos: en localStorage del visitante (sin cuenta). Corazón en las cards.
 - Panel admin -> "Editor del catálogo" (#/editor): edita un BORRADOR en
-  localStorage y exporta tienda.json. Sin contraseña a propósito (no publica
-  nada: lo que se edita queda en ese navegador).
+  localStorage y exporta tienda.json.
+  SOLO EXISTE CON "npm run dev" (pedido del usuario: nadie más debe verlo).
+  src/config.ts EDITOR_ENABLED = import.meta.env.DEV || VITE_EDITOR==='true'.
+  App.tsx carga el editor con lazy(import()) bajo esa condición, así Vite lo
+  ELIMINA del build publicado (verificado: no hay textos del editor en dist/).
+  En producción: sin enlace en el pie, #/editor = 404 y se ignora el borrador.
+  NO volver a meter el editor en el build sin que el usuario lo pida.
 - Imágenes: Cloudinary (pedido del usuario) o archivos en public/img.
 
 --------------------------------------------------------------------------------
@@ -40,7 +45,7 @@ CAMBIÓ:
 --------------------------------------------------------------------------------
 React 18 + Vite 6 + TypeScript (strict) + Tailwind 3 + react-router-dom 6.
   npm install        instalar
-  npm run dev        desarrollo en http://localhost:5173
+  npm run dev        desarrollo + EDITOR en http://localhost:5173/#/editor
   npm run build      typecheck + build a dist/ (SIEMPRE correrlo tras cambios)
   npm run preview    servir dist/
 Repositorio: https://github.com/ebalcaza/donVivero  (rama main)
@@ -120,3 +125,4 @@ transformación, se respeta. productImage(imagenes, i, ancho) la aplica.
 2026-11-29  fix1: creación del proyecto a partir de tiendaVirtual; Cloudinary
             para imágenes (pedido durante la sesión); documentación.
 2026-11-29  git init y primer push a github.com/ebalcaza/donVivero.
+2026-11-29  Editor solo en desarrollo (npm run dev); quitado del sitio publicado.

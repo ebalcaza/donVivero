@@ -37,7 +37,7 @@ Si la Action falla la primera vez porque Pages no estaba activado, activarlo (pa
    - *Signing mode*: **Unsigned**.
    - *Folder*: por ejemplo `tienda` (opcional, recomendado).
    - Guardar y copiar el **nombre del preset**.
-3. En la tienda: **Editor del catálogo → Configuración → Cloudinary**, cargar *Cloud name*, *Upload preset* y la carpeta, y guardar.
+3. En el editor (ver punto 3: `npm run dev`): **Configuración → Cloudinary**, cargar *Cloud name*, *Upload preset* y la carpeta, y guardar.
 
 Estos datos quedan solo en tu navegador; si usás otra computadora, hay que cargarlos de nuevo. Como el preset es *unsigned*, conviene no compartir su nombre y limitarlo a imágenes desde la configuración del preset.
 
@@ -45,20 +45,29 @@ Alternativas: también se puede subir la foto desde la web de Cloudinary y pegar
 
 ### 3. Cargar o cambiar productos
 
-1. Abrir la tienda y tocar **Editor del catálogo** (al pie de la página).
+El editor **solo funciona en tu computadora**; en la tienda publicada no existe, así que los visitantes nunca lo ven.
+
+1. En la carpeta del proyecto ejecutar `npm run dev` (la primera vez, antes, `npm install`) y abrir http://localhost:5173/#/editor.
 2. Pestañas:
    - **Productos:** *Nuevo producto*, editar (lápiz), eliminar (tacho), y tocar la etiqueta *Disponible / No disponible* para cambiarla. En el formulario, las fotos se suben con *Subir a Cloudinary* o se agregan con *Agregar link*; la primera es la portada y se reordenan con ‹ ›.
    - **Tipos y subtipos:** agregar (eligiendo *Dentro de* para crear un subtipo), renombrar o eliminar. Un tipo con subtipos o productos no se puede borrar.
    - **Configuración:** nombre de la tienda, número de WhatsApp (ej. Argentina `549` + código de área sin 0 + número sin 15), logo y texto de bienvenida.
 3. Mientras editás, la tienda muestra un aviso **"Estás viendo un borrador local"**: los cambios se ven solo en tu navegador.
 4. Para publicarlos: **Exportar tienda.json**.
-5. En GitHub, entrar a `public/data/tienda.json` → ícono de lápiz o *Upload files* para reemplazarlo por el archivo descargado → **Commit changes**. (O copiarlo a la carpeta del proyecto y hacer `git commit` + `git push`.)
+5. Copiar el archivo descargado sobre `public/data/tienda.json` del proyecto y subirlo:
+   ```bash
+   git add public/data/tienda.json
+   git commit -m "Actualizar catálogo"
+   git push
+   ```
+   (También se puede reemplazar el archivo desde la web de GitHub: `public/data/tienda.json` → *Upload files* → **Commit changes**.)
 6. En 1–2 minutos la tienda publicada se actualiza. Luego podés tocar **Descartar borrador** para volver a ver lo publicado.
 
 **Importar** carga un `tienda.json` guardado (por ejemplo, para seguir editando en otra computadora).
 
 ### Preguntas frecuentes
 
-- **¿Alguien puede entrar al editor y cambiar mi tienda?** No. El editor solo cambia una copia en el navegador de quien lo usa. Lo único que modifica la tienda real es subir `tienda.json` al repositorio, y eso requiere tu cuenta de GitHub.
+- **¿Alguien puede entrar al editor y cambiar mi tienda?** No. El editor no se publica: solo existe cuando vos ejecutás `npm run dev` en tu computadora. Y lo único que modifica la tienda real es subir `tienda.json` al repositorio, que requiere tu cuenta de GitHub.
+- **¿Puedo editar desde el celular?** Desde el editor no. Sí podés editar `public/data/tienda.json` a mano desde la web o la app de GitHub.
 - **Publiqué y no veo el cambio.** Revisar que la Action haya terminado en verde y recargar la página. Si tenés un borrador activo, estás viendo el borrador: descartalo.
 - **Una foto no aparece.** Revisar el link (abrirlo en otra pestaña). Las rutas locales van sin barra inicial: `img/foto.jpg`, no `/img/foto.jpg`.

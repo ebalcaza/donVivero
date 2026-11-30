@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { EDITOR_ENABLED } from '../config';
 import * as repo from '../data/catalogRepository';
 import { buildCategoryTree } from '../data/queries';
 import type { Catalog, CategoryNode } from '../types';
@@ -30,7 +31,8 @@ const DEFAULT_FAVICON = assetUrl('favicon.svg');
  */
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const [published, setPublished] = useState<Catalog | null>(null);
-  const [draft, setDraft] = useState<Catalog | null>(() => repo.loadDraft());
+  // El borrador solo existe donde hay editor; el sitio publicado siempre muestra tienda.json.
+  const [draft, setDraft] = useState<Catalog | null>(() => (EDITOR_ENABLED ? repo.loadDraft() : null));
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

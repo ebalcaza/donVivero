@@ -20,8 +20,8 @@ import { EditorProducts } from './EditorProducts';
  *   3. Ese archivo se sube al repositorio en public/data/tienda.json y GitHub
  *      Actions vuelve a publicar el sitio (ver docs/MANUAL_DE_USUARIO.md).
  *
- * No tiene contraseña a propósito: no hay nada que proteger, ya que lo que un
- * visitante haga acá solo queda en SU navegador y nunca llega al sitio real.
+ * SOLO EXISTE EN DESARROLLO (`npm run dev`, en la computadora del dueño):
+ * no se incluye en el sitio publicado (ver src/config.ts y App.tsx).
  * ============================================================================
  */
 

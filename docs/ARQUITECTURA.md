@@ -40,7 +40,7 @@ La tienda es una **SPA estática**: GitHub Pages solo entrega archivos (HTML, JS
 ## Flujo de edición
 
 ```
-Editor (#/editor) ──cambio──► borrador en localStorage ──► la tienda lo previsualiza
+npm run dev → Editor (#/editor) ──cambio──► borrador en localStorage ──► la tienda lo previsualiza
         │                                                   (aviso "borrador local")
         └── Exportar ──► tienda.json ──► reemplazar en el repo ──► push a main
                                                                        │
@@ -49,7 +49,7 @@ Editor (#/editor) ──cambio──► borrador en localStorage ──► la ti
                                      GitHub Pages publica dist/
 ```
 
-El editor no tiene contraseña porque no puede modificar el sitio publicado: un visitante que lo abra solo cambia una copia en su propio navegador.
+**El editor solo existe en desarrollo** (`npm run dev`, en la computadora del dueño). `src/config.ts` define `EDITOR_ENABLED = import.meta.env.DEV`; en `App.tsx` las páginas del editor se importan con `lazy(() => import(...))` solo si esa constante es verdadera. En el build de producción la condición queda como `false` literal y Vite descarta ese código, así que en GitHub Pages el editor no existe: no hay enlace, `#/editor` muestra "Página no encontrada" y no se lee ningún borrador. (Con `VITE_EDITOR=true npm run build` se podría incluir, no recomendado.)
 
 ## Patrones de diseño
 

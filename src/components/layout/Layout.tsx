@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
+import { EDITOR_ENABLED } from '../../config';
 import { useCatalog } from '../../context/CatalogContext';
 import { useModal } from '../../context/ModalContext';
 import { ErrorMessage, Spinner } from '../Feedback';
@@ -26,11 +27,15 @@ export function Layout() {
       </main>
       <footer className="py-6 text-center text-xs text-muted">
         {catalog?.config.nombreTienda} · {new Date().getFullYear()}
-        {/* Acceso discreto al editor: no es secreto, solo no molesta al comprador. */}
-        <span className="mx-2">·</span>
-        <Link to="/editor" className="hover:text-primary">
-          Editor del catálogo
-        </Link>
+        {/* Enlace al editor: solo en la computadora del dueño (npm run dev), nunca en el sitio publicado. */}
+        {EDITOR_ENABLED && (
+          <>
+            <span className="mx-2">·</span>
+            <Link to="/editor" className="hover:text-primary">
+              Editor del catálogo
+            </Link>
+          </>
+        )}
       </footer>
     </div>
   );
