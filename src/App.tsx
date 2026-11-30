@@ -9,7 +9,12 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 /** Al cambiar de página (no de filtros), volver arriba como en un sitio normal. */
 export function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // OJO: llaves obligatorias. En navegadores nuevos window.scrollTo() devuelve
+  // una Promise; si el efecto la retorna, React la toma como "función de
+  // limpieza", falla al cambiar de página y la pantalla queda en blanco.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return null;
 }
 

@@ -24,7 +24,9 @@ export function HomePage() {
 
   // El input se sincroniza con la URL (ej: al tocar "Todos" se limpia).
   const [searchInput, setSearchInput] = useState(search);
-  useEffect(() => setSearchInput(search), [search]);
+  useEffect(() => {
+    setSearchInput(search);
+  }, [search]);
 
   const categorias = catalog!.categorias;
   const filtered = useMemo(

@@ -34,7 +34,9 @@ export function ProductDetailPage() {
   );
 
   // Al pasar de un producto a otro, volver a la primera foto.
-  useEffect(() => setSelected(0), [id]);
+  useEffect(() => {
+    setSelected(0);
+  }, [id]);
 
   if (!product) {
     return (
