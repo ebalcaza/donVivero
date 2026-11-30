@@ -5,7 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Ruta relativa (sin "/" inicial) para que funcione dentro de un subdirectorio de GitHub Pages. -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>Tienda Virtual</title>
+
+    <!--
+      ========================================================================
+      VISTA PREVIA AL COMPARTIR EL ENLACE (WhatsApp, Facebook, Telegram, X...)
+      ------------------------------------------------------------------------
+      Esas apps NO ejecutan JavaScript: leen solo estas etiquetas, por eso el
+      nombre está escrito a mano aquí (no sale de tienda.json).
+      Si cambia el nombre de la tienda, la descripción o la dirección del
+      sitio, actualizar: <title>, description, og:*, twitter:* y canonical.
+
+      Las URLs de og:image y og:url DEBEN ser absolutas (con https://).
+      Imagen: public/og-image.jpg, 1200x630 px, JPG < 300 KB (WhatsApp no
+      muestra imágenes más pesadas).
+
+      Los enlaces a un producto (#/productos/3) muestran esta misma vista
+      previa: las apps ignoran lo que va después del "#".
+
+      WhatsApp y Facebook guardan la vista previa en caché varios días. Para
+      forzar que la actualicen: https://developers.facebook.com/tools/debug/
+      ========================================================================
+    -->
+    <title>DonVivero · Plantas, cactus y suculentas</title>
+    <meta name="description" content="Plantas, cactus y suculentas. Mirá el catálogo con fotos y precios y hacé tu pedido por WhatsApp." />
+    <link rel="canonical" href="https://ebalcaza.github.io/donVivero/" />
+    <!-- Color de la barra del navegador en celulares (verde de la marca). -->
+    <meta name="theme-color" content="#15803d" />
+
+    <!-- Open Graph: WhatsApp, Facebook, Instagram, Telegram, LinkedIn... -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DonVivero" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="DonVivero · Plantas, cactus y suculentas" />
+    <meta property="og:description" content="Mirá el catálogo con fotos y precios y hacé tu pedido por WhatsApp." />
+    <meta property="og:url" content="https://ebalcaza.github.io/donVivero/" />
+    <meta property="og:image" content="https://ebalcaza.github.io/donVivero/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://ebalcaza.github.io/donVivero/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Plantas en macetas del vivero DonVivero" />
+
+    <!-- X / Twitter: tarjeta con imagen grande. -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DonVivero · Plantas, cactus y suculentas" />
+    <meta name="twitter:description" content="Mirá el catálogo con fotos y precios y hacé tu pedido por WhatsApp." />
+    <meta name="twitter:image" content="https://ebalcaza.github.io/donVivero/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Plantas en macetas del vivero DonVivero" />
   </head>
   <body>
     <div id="root"></div>
