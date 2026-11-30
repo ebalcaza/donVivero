@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
-import { EDITOR_ENABLED } from '../../config';
+import { Outlet } from 'react-router-dom';
 import { useCatalog } from '../../context/CatalogContext';
 import { useModal } from '../../context/ModalContext';
 import { ErrorMessage, Spinner } from '../Feedback';
@@ -27,15 +26,7 @@ export function Layout() {
       </main>
       <footer className="py-6 text-center text-xs text-muted">
         {catalog?.config.nombreTienda} · {new Date().getFullYear()}
-        {/* Enlace al editor: solo en la computadora del dueño (npm run dev), nunca en el sitio publicado. */}
-        {EDITOR_ENABLED && (
-          <>
-            <span className="mx-2">·</span>
-            <Link to="/editor" className="hover:text-primary">
-              Editor del catálogo
-            </Link>
-          </>
-        )}
+        {/* Sin enlace al editor a propósito: su dirección (donVivAdmin/) solo la conoce el dueño. */}
       </footer>
     </div>
   );
@@ -43,7 +34,8 @@ export function Layout() {
 
 /**
  * Aviso visible solo en el navegador del dueño cuando hay un borrador del
- * editor sin publicar (los visitantes nunca lo ven).
+ * editor sin publicar (el borrador vive en SU localStorage: los visitantes
+ * nunca lo tienen). No enlaza al editor para no revelar su dirección.
  */
 function DraftBanner() {
   const { isDraft, discardDraft } = useCatalog();
@@ -64,11 +56,7 @@ function DraftBanner() {
 
   return (
     <div className="border-b border-accent/40 bg-accent/15 px-4 py-2 text-center text-sm">
-      Estás viendo un <strong>borrador local</strong> (solo en este navegador).{' '}
-      <Link to="/editor" className="font-semibold text-primary underline">
-        Ir al editor
-      </Link>{' '}
-      ·{' '}
+      Estás viendo un <strong>borrador local</strong> del editor (solo en este navegador).{' '}
       <button className="font-semibold text-danger underline" onClick={onDiscard}>
         Descartar
       </button>

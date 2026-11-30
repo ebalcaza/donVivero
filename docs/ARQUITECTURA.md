@@ -40,7 +40,7 @@ La tienda es una **SPA estática**: GitHub Pages solo entrega archivos (HTML, JS
 ## Flujo de edición
 
 ```
-npm run dev → Editor (#/editor) ──cambio──► borrador en localStorage ──► la tienda lo previsualiza
+donVivAdmin/ (Editor) ──cambio──► borrador en localStorage ──► la tienda lo previsualiza
         │                                                   (aviso "borrador local")
         └── Exportar ──► tienda.json ──► reemplazar en el repo ──► push a main
                                                                        │
@@ -49,7 +49,11 @@ npm run dev → Editor (#/editor) ──cambio──► borrador en localStorage
                                      GitHub Pages publica dist/
 ```
 
-**El editor solo existe en desarrollo** (`npm run dev`, en la computadora del dueño). `src/config.ts` define `EDITOR_ENABLED = import.meta.env.DEV`; en `App.tsx` las páginas del editor se importan con `lazy(() => import(...))` solo si esa constante es verdadera. En el build de producción la condición queda como `false` literal y Vite descarta ese código, así que en GitHub Pages el editor no existe: no hay enlace, `#/editor` muestra "Página no encontrada" y no se lee ningún borrador. (Con `VITE_EDITOR=true npm run build` se podría incluir, no recomendado.)
+**El editor es una página separada** (`donVivAdmin/index.html` → `src/admin.tsx`), configurada como segunda entrada en `vite.config.ts`. Se publica en `<sitio>/donVivAdmin/`. La tienda (`src/main.tsx`) no importa ni enlaza nada del editor, y la página lleva `noindex` para los buscadores.
+
+Es **seguridad por oscuridad**: el repositorio es público, así que la dirección se puede descubrir leyendo el código. Es aceptable porque el editor no puede modificar el sitio: solo edita un borrador en el navegador de quien lo usa y exporta un archivo; publicar requiere subirlo al repositorio con la cuenta de GitHub del dueño.
+
+Como la página del editor está un nivel más abajo, las rutas de archivos no usan `BASE_URL` (`'./'`, relativo a la página) sino `SITE_ROOT` (`src/utils/format.ts`), calculado desde la ubicación del JS compilado (`<raíz>/assets/`).
 
 ## Patrones de diseño
 

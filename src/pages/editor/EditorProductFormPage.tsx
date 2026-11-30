@@ -8,7 +8,7 @@ import type { Product } from '../../types';
 import { today } from '../../utils/format';
 import { ImagesField } from './ImagesField';
 
-/** Alta (/editor/producto/nuevo) y edición (/editor/producto/:id) de un producto. */
+/** Alta (donVivAdmin/#/producto/nuevo) y edición (donVivAdmin/#/producto/:id) de un producto. */
 export function EditorProductFormPage() {
   const params = useParams();
   const isNew = params.id === 'nuevo';
@@ -36,7 +36,7 @@ export function EditorProductFormPage() {
   if (!isNew && !existing) {
     return (
       <EmptyState title="Producto no encontrado">
-        <Link to="/editor" className="text-primary underline">
+        <Link to="/" className="text-primary underline">
           Volver al editor
         </Link>
       </EmptyState>
@@ -62,12 +62,12 @@ export function EditorProductFormPage() {
       message: 'Quedó en el borrador. Exportá tienda.json para publicarlo.',
       variant: 'success',
     });
-    navigate('/editor');
+    navigate('/');
   };
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Link to="/editor" className="text-sm text-muted hover:text-primary">
+      <Link to="/" className="text-sm text-muted hover:text-primary">
         ‹ Volver al editor
       </Link>
       <h1 className="page-title mt-2">{isNew ? 'Nuevo producto' : 'Editar producto'}</h1>
@@ -147,7 +147,7 @@ export function EditorProductFormPage() {
         {error && <ErrorMessage message={error} />}
 
         <div className="flex justify-end gap-2 border-t border-line/60 pt-4">
-          <Link to="/editor" className="btn-ghost">
+          <Link to="/" className="btn-ghost">
             Cancelar
           </Link>
           <button className="btn-primary">{isNew ? 'Crear producto' : 'Guardar cambios'}</button>

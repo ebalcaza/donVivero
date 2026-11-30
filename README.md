@@ -14,12 +14,12 @@ npm run build      # genera dist/
 
 ## Cómo se cargan los productos
 
-El editor **no está en el sitio publicado**: solo existe en tu computadora.
+El editor es una página aparte, **sin enlaces desde la tienda**: https://ebalcaza.github.io/donVivero/donVivAdmin/ (en desarrollo: http://localhost:5173/donVivAdmin/).
 
-1. Ejecutar `npm run dev` y abrir http://localhost:5173/#/editor (o el enlace al pie de página).
+1. Abrir el editor.
 2. Cargar productos, tipos/subtipos y la configuración (nombre, logo, WhatsApp). Las fotos se suben a **Cloudinary** o se pega su link.
-3. Tocar **Exportar tienda.json** y copiarlo sobre `public/data/tienda.json`.
-4. `git add . && git commit -m "Actualizar catálogo" && git push`: GitHub Actions publica el sitio solo.
+3. Tocar **Exportar tienda.json** y subirlo a `public/data/tienda.json` del repositorio (desde la web de GitHub o con `git push`).
+4. GitHub Actions publica el sitio solo.
 
 Paso a paso completo (incluida la configuración de Cloudinary y de GitHub Pages): [docs/MANUAL_DE_USUARIO.md](docs/MANUAL_DE_USUARIO.md).
 
@@ -44,7 +44,10 @@ tiendaGITHUB/
 │   ├── data/                      Repositorio, consultas y Cloudinary
 │   ├── context/                   Catálogo, favoritos, temas, modales
 │   ├── components/                Piezas de interfaz reutilizables
-│   └── pages/                     Pantallas (y pages/editor/)
+│   ├── pages/                     Pantallas (y pages/editor/)
+│   ├── main.tsx                   Entrada de la tienda
+│   └── admin.tsx                  Entrada del editor
+├── donVivAdmin/index.html         Página del editor (no enlazada)
 ├── docs/                          Arquitectura y manual de usuario
 └── claude.txt                     Memoria del proyecto para Claude
 ```

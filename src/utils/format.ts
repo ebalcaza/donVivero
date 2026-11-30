@@ -20,17 +20,27 @@ export function today(): string {
 }
 
 /**
+ * Raíz del sitio, válida tanto para la tienda (index.html) como para el editor
+ * (donVivAdmin/index.html), que está UN NIVEL más abajo.
+ *  - En producción el JS compilado vive en <raíz>/assets/, así que la raíz es
+ *    la carpeta padre del propio archivo JS (import.meta.url).
+ *  - En desarrollo (npm run dev) Vite sirve todo desde "/".
+ * No se usa BASE_URL ('./') porque es relativo a la PÁGINA: desde donVivAdmin/
+ * apuntaría a donVivAdmin/data/... y fallaría.
+ */
+const SITE_ROOT = import.meta.env.DEV ? '/' : new URL(/* @vite-ignore */ '../', import.meta.url).href;
+
+/**
  * Convierte una ruta del catálogo en una URL utilizable.
  *  - URLs absolutas (https://, data:, blob:) se devuelven tal cual.
- *  - Rutas relativas ("img/foto.jpg") se resuelven contra la carpeta public/,
- *    usando BASE_URL de Vite ('./'), lo que funciona en cualquier subdirectorio
- *    de GitHub Pages.
+ *  - Rutas relativas ("img/foto.jpg") se resuelven contra la RAÍZ DEL SITIO
+ *    (la carpeta que contiene index.html y public/), ver SITE_ROOT.
  *  - Se quita una "/" inicial por error frecuente: "/img/x.jpg" rompería en
  *    https://usuario.github.io/repo/ porque apuntaría a la raíz del dominio.
  */
 export function assetUrl(path: string): string {
   if (/^(https?:|data:|blob:)/i.test(path)) return path;
-  return import.meta.env.BASE_URL + path.replace(/^\/+/, '');
+  return SITE_ROOT + path.replace(/^\/+/, '');
 }
 
 /**

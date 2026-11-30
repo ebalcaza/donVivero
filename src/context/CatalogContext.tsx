@@ -1,5 +1,4 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { EDITOR_ENABLED } from '../config';
 import * as repo from '../data/catalogRepository';
 import { buildCategoryTree } from '../data/queries';
 import type { Catalog, CategoryNode } from '../types';
@@ -31,8 +30,9 @@ const DEFAULT_FAVICON = assetUrl('favicon.svg');
  */
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const [published, setPublished] = useState<Catalog | null>(null);
-  // El borrador solo existe donde hay editor; el sitio publicado siempre muestra tienda.json.
-  const [draft, setDraft] = useState<Catalog | null>(() => (EDITOR_ENABLED ? repo.loadDraft() : null));
+  // El borrador solo existe en el navegador del dueño (lo crea el editor). Como
+  // tienda y editor comparten dominio, el dueño puede previsualizarlo en la tienda.
+  const [draft, setDraft] = useState<Catalog | null>(() => repo.loadDraft());
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

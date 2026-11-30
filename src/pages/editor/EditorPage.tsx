@@ -20,8 +20,8 @@ import { EditorProducts } from './EditorProducts';
  *   3. Ese archivo se sube al repositorio en public/data/tienda.json y GitHub
  *      Actions vuelve a publicar el sitio (ver docs/MANUAL_DE_USUARIO.md).
  *
- * SOLO EXISTE EN DESARROLLO (`npm run dev`, en la computadora del dueño):
- * no se incluye en el sitio publicado (ver src/config.ts y App.tsx).
+ * Vive en una PÁGINA APARTE (donVivAdmin/, entrada src/admin.tsx) que la
+ * tienda no enlaza; solo el dueño conoce la dirección (ver AdminApp.tsx).
  * ============================================================================
  */
 

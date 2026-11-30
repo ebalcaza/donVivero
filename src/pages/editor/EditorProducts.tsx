@@ -58,7 +58,7 @@ export function EditorProducts() {
           />
           <SearchIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         </div>
-        <Link to="/editor/producto/nuevo" className="btn-primary">
+        <Link to="/producto/nuevo" className="btn-primary">
           <PlusIcon size={16} /> Nuevo producto
         </Link>
       </div>
@@ -88,7 +88,7 @@ export function EditorProducts() {
               >
                 {p.disponible ? 'Disponible' : 'No disponible'}
               </button>
-              <Link to={`/editor/producto/${p.id}`} className="btn-icon shrink-0" title="Editar" aria-label={`Editar ${p.titulo}`}>
+              <Link to={`/producto/${p.id}`} className="btn-icon shrink-0" title="Editar" aria-label={`Editar ${p.titulo}`}>
                 <EditIcon size={18} />
               </Link>
               <button

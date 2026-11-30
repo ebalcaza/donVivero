@@ -30,14 +30,18 @@ responsive, nombre y logo configurables.
 
 CAMBIÓ:
 - Favoritos: en localStorage del visitante (sin cuenta). Corazón en las cards.
-- Panel admin -> "Editor del catálogo" (#/editor): edita un BORRADOR en
-  localStorage y exporta tienda.json.
-  SOLO EXISTE CON "npm run dev" (pedido del usuario: nadie más debe verlo).
-  src/config.ts EDITOR_ENABLED = import.meta.env.DEV || VITE_EDITOR==='true'.
-  App.tsx carga el editor con lazy(import()) bajo esa condición, así Vite lo
-  ELIMINA del build publicado (verificado: no hay textos del editor en dist/).
-  En producción: sin enlace en el pie, #/editor = 404 y se ignora el borrador.
-  NO volver a meter el editor en el build sin que el usuario lo pida.
+- Panel admin -> "Editor del catálogo": PÁGINA APARTE en
+  https://ebalcaza.github.io/donVivero/donVivAdmin/  (donVivAdmin/index.html -> src/admin.tsx).
+  Rutas internas: #/ (pestañas), #/producto/nuevo, #/producto/:id.
+  Pedido del usuario: solo él accede; "nadie más sabrá la URL". Es seguridad
+  por oscuridad (repo público => la carpeta es visible en GitHub); se le avisó.
+  Aceptable porque el editor NO puede cambiar el sitio: edita un BORRADOR en
+  localStorage y exporta tienda.json, que hay que subir al repo.
+  La tienda (main.tsx/App.tsx) NO importa ni enlaza el editor (verificado con
+  grep en dist/: sin "donVivAdmin" ni textos del editor). NO agregar enlaces.
+  utils/format.ts SITE_ROOT: raíz del sitio calculada con import.meta.url
+  (el JS vive en <raíz>/assets/), porque BASE_URL './' es relativo a la página
+  y desde donVivAdmin/ fallaría. Verificado con Edge headless en /donVivero/.
 - Imágenes: Cloudinary (pedido del usuario) o archivos en public/img.
 
 --------------------------------------------------------------------------------
@@ -45,7 +49,8 @@ CAMBIÓ:
 --------------------------------------------------------------------------------
 React 18 + Vite 6 + TypeScript (strict) + Tailwind 3 + react-router-dom 6.
   npm install        instalar
-  npm run dev        desarrollo + EDITOR en http://localhost:5173/#/editor
+  npm run dev        tienda en http://localhost:5173/ y editor en
+                     http://localhost:5173/donVivAdmin/
   npm run build      typecheck + build a dist/ (SIEMPRE correrlo tras cambios)
   npm run preview    servir dist/
 Repositorio: https://github.com/ebalcaza/donVivero  (rama main)
@@ -83,9 +88,12 @@ src/hooks/usePagination.ts       paginación en memoria, reset al cambiar filtro
 src/components/           Modal, Feedback, Pagination, ProductCard, Icons,
                           ThemeSelector, layout/(Layout, TopNavbar, Sidebar)
 src/pages/                HomePage, ProductDetailPage, FavoritesPage, NotFound
-src/pages/editor/         EditorPage (pestañas, exportar/importar/descartar),
-                          EditorProducts, EditorProductFormPage, ImagesField,
-                          EditorCategories, EditorConfig
+src/pages/editor/         AdminApp (cabecera + rutas del editor), EditorPage
+                          (pestañas, exportar/importar/descartar), EditorProducts,
+                          EditorProductFormPage, ImagesField, EditorCategories, EditorConfig
+src/admin.tsx             entrada del editor (providers sin favoritos)
+donVivAdmin/index.html    página HTML del editor (noindex). Segunda entrada en
+                          vite.config.ts build.rollupOptions.input.admin
 src/App.tsx               rutas; main.tsx providers + HashRouter
 docs/                     ARQUITECTURA.md, MANUAL_DE_USUARIO.md
 
@@ -126,3 +134,5 @@ transformación, se respeta. productImage(imagenes, i, ancho) la aplica.
             para imágenes (pedido durante la sesión); documentación.
 2026-11-29  git init y primer push a github.com/ebalcaza/donVivero.
 2026-11-29  Editor solo en desarrollo (npm run dev); quitado del sitio publicado.
+2026-11-30  Editor movido a página propia donVivAdmin/ (pedido: acceder online,
+            URL que solo conoce el dueño). Sin enlaces desde la tienda; noindex.
