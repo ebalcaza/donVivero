@@ -26,16 +26,14 @@ export function Layout() {
       </main>
       <footer className="py-6 text-center text-xs text-muted">
         {catalog?.config.nombreTienda} · {new Date().getFullYear()}
-        {/* Sin enlace al editor a propósito: su dirección solo la conoce el dueño. */}
       </footer>
     </div>
   );
 }
 
 /**
- * Aviso visible solo en el navegador del dueño cuando hay un borrador del
- * editor sin publicar (el borrador vive en SU localStorage: los visitantes
- * nunca lo tienen). No enlaza al editor para no revelar su dirección.
+ * Aviso cuando el navegador tiene un borrador local del catálogo (en
+ * localStorage) que todavía no se publicó. Los visitantes nunca lo tienen.
  */
 function DraftBanner() {
   const { isDraft, discardDraft } = useCatalog();
@@ -45,7 +43,7 @@ function DraftBanner() {
   const onDiscard = async () => {
     const ok = await confirm({
       title: '¿Descartar el borrador?',
-      message: 'Se perderán los cambios hechos en el editor que no hayas exportado.',
+      message: 'Se perderán los cambios locales que no hayas exportado.',
       confirmText: 'Descartar',
       danger: true,
     });
@@ -56,7 +54,7 @@ function DraftBanner() {
 
   return (
     <div className="border-b border-accent/40 bg-accent/15 px-4 py-2 text-center text-sm">
-      Estás viendo un <strong>borrador local</strong> del editor (solo en este navegador).{' '}
+      Estás viendo un <strong>borrador local</strong> (solo en este navegador).{' '}
       <button className="font-semibold text-danger underline" onClick={onDiscard}>
         Descartar
       </button>

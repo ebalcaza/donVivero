@@ -30,8 +30,8 @@ const DEFAULT_FAVICON = assetUrl('favicon.svg');
  */
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const [published, setPublished] = useState<Catalog | null>(null);
-  // El borrador solo existe en el navegador del dueño (lo crea el editor). Como
-  // tienda y editor comparten dominio, el dueño puede previsualizarlo en la tienda.
+  // Borrador local (localStorage), si existe; permite previsualizar cambios
+  // antes de publicarlos. Los visitantes nunca tienen uno.
   const [draft, setDraft] = useState<Catalog | null>(() => repo.loadDraft());
   const [error, setError] = useState<string | null>(null);
 

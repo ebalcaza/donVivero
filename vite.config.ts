@@ -16,18 +16,4 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   server: { port: 5173 },
-  build: {
-    rollupOptions: {
-      /*
-       * Dos páginas independientes:
-       *  - main:  la tienda pública (index.html → src/main.tsx).
-       *  - admin: el Editor del catálogo, solo para el dueño
-       *           (→ src/admin.tsx). No está enlazado desde la tienda.
-       */
-      input: {
-        main: 'index.html',
-        admin: 'donVivAdmin/index.html',
-      },
-    },
-  },
 });

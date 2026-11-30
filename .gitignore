@@ -9,3 +9,8 @@ docs/GUIA_DE_EDICION.md
 # Documentación con la dirección del editor y memoria del proyecto: solo locales
 docs/
 claude.txt
+# Editor del catálogo: SOLO LOCAL (se usa con npm run dev), nunca se sube a GitHub
+donVivAdmin/
+src/admin.tsx
+src/pages/editor/
+src/data/cloudinary.ts
