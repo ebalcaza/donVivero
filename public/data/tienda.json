@@ -40,28 +40,6 @@
   ],
   "productos": [
     {
-      "id": 6,
-      "titulo": "Maceta de cerámica esmaltada",
-      "descripcion": "Maceta blanca esmaltada de 14 cm con detalle azul.",
-      "precio": 5900,
-      "disponible": false,
-      "categoriaId": 6,
-      "imagenes": [
-        "img/maceta-2.svg"
-      ],
-      "fecha": "2026-10-25"
-    },
-    {
-      "id": 7,
-      "titulo": "Combo suculentas x3",
-      "descripcion": "Tres suculentas surtidas en macetas de 8 cm. (Producto sin foto: se muestra la imagen genérica.)",
-      "precio": 7800,
-      "disponible": false,
-      "categoriaId": 1,
-      "imagenes": [],
-      "fecha": "2026-10-20"
-    },
-    {
       "id": 8,
       "titulo": "Cactus varios",
       "descripcion": "Mediano $3000\nChico $2000",
@@ -85,9 +63,12 @@
       "imagenes": [
         "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007895/viv3.jpg",
         "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007260/IMG_20261129_200304_695.webp",
-        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007385/IMG_20261129_200309_545.webp",
         "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007388/IMG_20261129_200321_381.webp",
-        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007391/IMG_20261129_200317_421.webp"
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007391/IMG_20261129_200317_421.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516392/8C_xpdoud.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516394/9C_hxqdr2.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516492/28I_qj0hxc.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516488/29I_dzj53u.webp"
       ],
       "fecha": "2026-11-30"
     },
@@ -97,9 +78,14 @@
       "descripcion": "Cactus grande espinas grandes.",
       "precio": 2500,
       "disponible": true,
-      "categoriaId": 4,
+      "categoriaId": 2,
       "imagenes": [
-        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007133/IMG_20261129_193216_255.webp"
+        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007133/IMG_20261129_193216_255.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516538/1A_ukjcej.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516536/2A_dfnrti.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516531/6a_rz2qie.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516524/7A_zpitj8.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516506/27A_qdtkv5.webp"
       ],
       "fecha": "2026-11-30"
     },
@@ -114,6 +100,66 @@
         "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007896/viv4.webp"
       ],
       "fecha": "2026-11-30"
+    },
+    {
+      "id": 12,
+      "titulo": "Malbon",
+      "descripcion": "Color rosado.\nTamaño grande.",
+      "precio": 3000,
+      "disponible": true,
+      "categoriaId": 1,
+      "imagenes": [
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516521/12D_jjyxcf.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516520/13D_i5rxra.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516518/14D_xgifrb.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516500/22H_deea4n.jpg",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516485/24H_myua9p.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516487/23H_kem0dc.webp"
+      ],
+      "fecha": "2026-12-05"
+    },
+    {
+      "id": 13,
+      "titulo": "Malbon",
+      "descripcion": "Tamaño chico, color rojo. Tamaño chico y mediano",
+      "precio": 1500,
+      "disponible": true,
+      "categoriaId": 1,
+      "imagenes": [
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516512/15E_avkmmj.jpg",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516516/16E_eswyam.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516510/18E_edvcfw.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516508/21G_enbhgl.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516504/17E_cntzg8.webp"
+      ],
+      "fecha": "2026-12-05"
+    },
+    {
+      "id": 14,
+      "titulo": "x",
+      "descripcion": "Tamaño chico.",
+      "precio": 1000,
+      "disponible": true,
+      "categoriaId": 1,
+      "imagenes": [
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516502/19F_wawdhe.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516514/20F_xivsm7.webp"
+      ],
+      "fecha": "2026-12-05"
+    },
+    {
+      "id": 15,
+      "titulo": "Lengua de suegra",
+      "descripcion": "Tamaño grande",
+      "precio": 2500,
+      "disponible": true,
+      "categoriaId": 1,
+      "imagenes": [
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516490/31J_ebrdlf.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516494/30J_lmahtz.webp",
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516496/32J_omrubo.webp"
+      ],
+      "fecha": "2026-12-05"
     }
   ]
 }
