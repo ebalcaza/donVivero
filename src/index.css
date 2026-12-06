@@ -113,6 +113,18 @@
   --c-success: 187 247 208;
 }
 
+/*
+ * ============================================================================
+ * AJUSTES PARA CELULAR (fix4)
+ * ----------------------------------------------------------------------------
+ * El celular es el acceso principal, así que se diseña "mobile first":
+ *  - text-size-adjust: evita que el navegador agrande textos al girar el móvil.
+ *  - min-height en dvh: 100vh en celular NO descuenta la barra del navegador y
+ *    deja scroll de más; 100dvh sí. (100vh queda como respaldo.)
+ *  - El degradé de fondo vive en body::before (capa fija propia) porque
+ *    "background-attachment: fixed" falla en iOS Safari (saltos / recortes).
+ * ============================================================================
+ */
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -125,7 +137,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Degradé en una capa fija propia: "background-attachment: fixed" falla en iOS Safari. */
+/* Fondo degradé para dar profundidad (requisito de estilos). */
 body::before {
   content: '';
   position: fixed;
@@ -140,18 +152,10 @@ body::before {
     @apply rounded-2xl border border-line/60 shadow-soft;
     background-image: linear-gradient(160deg, rgb(var(--c-surface)), rgb(var(--c-surface-alt)));
   }
-    .btn {
+  /* Botones más altos en celular (py-2.5) para que sean fáciles de tocar. */
+  .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition sm:py-2
       disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60;
-  }
-  .btn-icon {
-    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl transition hover:bg-surface/70 sm:h-9 sm:w-9
-      focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60;
-  }
-  .input {
-    /* 16px en celular: evita el zoom automático de iOS al enfocar el campo. */
-    @apply w-full rounded-xl border border-line bg-surface/80 px-3 py-2 text-base text-content placeholder:text-muted
-      focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 sm:text-sm;
   }
   .btn-primary {
     @apply btn text-primary-contrast shadow-soft hover:brightness-110;
@@ -162,6 +166,16 @@ body::before {
   }
   .btn-danger {
     @apply btn bg-danger text-white hover:brightness-110;
+  }
+  /* 40px en celular (zona táctil recomendada), 36px en pantallas grandes. */
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl transition hover:bg-surface/70 sm:h-9 sm:w-9
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60;
+  }
+  /* 16px en celular: con menos, iOS hace zoom automático al enfocar el campo. */
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface/80 px-3 py-2 text-base text-content placeholder:text-muted
+      focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 sm:text-sm;
   }
   .label {
     @apply mb-1 block text-sm font-medium;

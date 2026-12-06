@@ -46,6 +46,13 @@ export const ChevronIcon = ({ open, ...p }: IconProps & { open?: boolean }) => (
     <path d="M9 6l6 6-6 6" />
   </svg>
 );
+/** Flechas fijas (izquierda/derecha) para la galería de fotos (ImageGallery.tsx). */
+export const ChevronLeftIcon = (p: IconProps) => (
+  <svg {...base(p)}><path d="M15 6l-6 6 6 6" /></svg>
+);
+export const ChevronRightIcon = (p: IconProps) => (
+  <svg {...base(p)}><path d="M9 6l6 6-6 6" /></svg>
+);
 export const TrashIcon = (p: IconProps) => (
   <svg {...base(p)}><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15" /></svg>
 );
@@ -63,10 +70,4 @@ export const DownloadIcon = (p: IconProps) => (
 );
 export const UploadIcon = (p: IconProps) => (
   <svg {...base(p)}><path d="M12 20V9M7 14l5-5 5 5M5 4h14" /></svg>
-);
-export const ChevronLeftIcon = (p: IconProps) => (
-  <svg {...base(p)}><path d="M15 6l-6 6 6 6" /></svg>
-);
-export const ChevronRightIcon = (p: IconProps) => (
-  <svg {...base(p)}><path d="M9 6l6 6-6 6" /></svg>
 );

@@ -81,11 +81,9 @@
       "categoriaId": 2,
       "imagenes": [
         "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007133/IMG_20261129_193216_255.webp",
-        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516538/1A_ukjcej.webp",
         "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516536/2A_dfnrti.webp",
         "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516531/6a_rz2qie.webp",
-        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516524/7A_zpitj8.webp",
-        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516506/27A_qdtkv5.webp"
+        "https://res.cloudinary.com/drlgl8o00/image/upload/v1796516524/7A_zpitj8.webp"
       ],
       "fecha": "2026-11-30"
     },
@@ -104,7 +102,7 @@
     {
       "id": 12,
       "titulo": "Malbon",
-      "descripcion": "Color rosado.\nTamaño grande.",
+      "descripcion": "Color rosado.\nTamaño grande.\nEl malvón (Pelargonium × hortorum) entra dentro del grupo de las plantas herbáceas perennes (o subarbustivas) de flor y pertenece a la familia de las geraniáceas (Geraniaceae).\nPlanta de sol, o exterior.",
       "precio": 3000,
       "disponible": true,
       "categoriaId": 1,
@@ -121,7 +119,7 @@
     {
       "id": 13,
       "titulo": "Malbon",
-      "descripcion": "Tamaño chico, color rojo. Tamaño chico y mediano",
+      "descripcion": "Tamaño chico y mediano, color rojo/varios.\nEl malvón (Pelargonium × hortorum) entra dentro del grupo de las plantas herbáceas perennes (o subarbustivas) de flor y pertenece a la familia de las geraniáceas (Geraniaceae).\nPlanta de sol, o exterior.",
       "precio": 1500,
       "disponible": true,
       "categoriaId": 1,
@@ -149,8 +147,8 @@
     },
     {
       "id": 15,
-      "titulo": "Lengua de suegra",
-      "descripcion": "Tamaño grande",
+      "titulo": "Sansevieria trifasciata",
+      "descripcion": "Tamaño grande\nEspada de San Jorge/ Lengua de tigre o rabo de tigre/ Lengua de vaca.\nEntra dentro del grupo de las plantas suculentas (o crasas) y herbáceas perennes, y botánicamente pertenece a la familia de las asparagáceas (Asparagaceae)",
       "precio": 2500,
       "disponible": true,
       "categoriaId": 1,

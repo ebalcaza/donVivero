@@ -5,14 +5,19 @@ import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from './Icons';
 
 /*
  * ============================================================================
- * GALERÍA DE FOTOS (detalle del producto + visor a pantalla completa)
+ * GALERÍA DE FOTOS (detalle del producto + visor a pantalla completa) — fix4
  * ----------------------------------------------------------------------------
  * - ImageCarousel: tira horizontal con CSS scroll-snap. El deslizamiento con el
  *   dedo lo resuelve el navegador (fluido y nativo); el componente solo
  *   sincroniza el índice actual con la posición del scroll.
- * - PhotoDots / PhotoCounter: indicadores de qué foto se está viendo.
- * - Lightbox: visor a pantalla completa (reutiliza ImageCarousel).
+ * - PhotoDots / PhotoCounter: indicadores de qué foto se está viendo
+ *   (reemplazan a las miniaturas, que se quitaron).
+ * - Lightbox: visor a pantalla completa (reutiliza ImageCarousel) que se abre
+ *   al tocar la foto del detalle.
+ *
  * El índice es "controlado": lo maneja el padre (index / onIndexChange).
+ * Se usa en pages/ProductDetailPage.tsx. Para cambiar cuántas fotos admiten
+ * puntos (hoy hasta 10) ver PhotoDots; con más fotos queda solo el contador.
  * ============================================================================
  */
 
@@ -221,6 +226,7 @@ export function PhotoCounter({ index, count }: { index: number; count: number })
 /**
  * Visor a pantalla completa. Se cierra con el botón X o la tecla Esc; ← → cambian
  * de foto. Al cerrar devuelve la foto en la que quedó (para que el detalle la muestre).
+ * Se dibuja con createPortal en <body> para quedar por encima de todo (z-[70]).
  */
 export function Lightbox({
   images,

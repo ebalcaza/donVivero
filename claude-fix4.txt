@@ -1,0 +1,55 @@
+================================================================================
+fix4 — CELULAR + GALERÍA DE FOTOS (agregar al final de claude.txt)
+================================================================================
+PEDIDO
+  1. La página no respondía bien en celulares (es el acceso principal).
+  2. En el detalle del producto, quitar las miniaturas y mostrar solo
+     indicadores de qué foto se está viendo.
+  3. Al tocar la foto del detalle, abrirla a pantalla completa y poder deslizar
+     hacia los costados si hay más fotos.
+
+ARCHIVOS TOCADOS
+  src/index.css                   Ajustes móviles (ver abajo).
+  src/components/layout/Layout.tsx  min-h-dvh y márgenes px-3 en celular.
+  src/pages/HomePage.tsx          Buscador/orden a todo el ancho; chips más altos.
+  src/components/Pagination.tsx   En celular: "‹ Anterior · 2 / 5 · Siguiente ›".
+  src/components/ProductCard.tsx  Textos/espacios más chicos en la card (2 columnas).
+  src/utils/format.ts             Nuevos: IMG_DETAIL (1000px) y productImages().
+  src/components/Icons.tsx        Nuevos: ChevronLeftIcon, ChevronRightIcon.
+  src/components/ImageGallery.tsx NUEVO: ImageCarousel, PhotoDots, PhotoCounter, Lightbox.
+  src/pages/ProductDetailPage.tsx Usa la galería nueva (sin miniaturas).
+
+POR QUÉ FALLABA EN CELULAR (y qué se hizo)
+  - iOS hace zoom al enfocar un input con texto < 16px  → .input usa text-base
+    en celular y text-sm desde sm:.
+  - background-attachment: fixed falla en iOS Safari    → el degradé pasó a
+    body::before (capa position: fixed, z-index -1).
+  - 100vh no descuenta la barra del navegador móvil     → min-h-dvh / 100dvh.
+  - Botones de 36px difíciles de tocar                  → .btn-icon 40px y
+    .btn con py-2.5 en celular (vuelven a 36px / py-2 desde sm:).
+  - Paginador con hasta 9 elementos                     → versión corta en celular.
+  - Texto de la card ocupaba mucho de la foto           → tipografía reducida.
+  Regla general: se escribe primero el estilo para celular y se agranda con
+  sm: / md: / lg: (mobile first).
+
+GALERÍA (components/ImageGallery.tsx)
+  - ImageCarousel usa CSS scroll-snap (snap-x snap-mandatory): el deslizamiento
+    lo hace el navegador. El componente solo sincroniza el índice con
+    scrollLeft / clientWidth. Es "controlado": el padre guarda `index`.
+  - Mientras se hace scroll programático (puntos, flechas, teclado) se ignoran
+    los eventos intermedios (ref `target`) para que el indicador no salte atrás.
+  - Al rotar el celular un ResizeObserver reposiciona la foto actual.
+  - PhotoDots: puntos tocables (hasta 10 fotos; con más queda solo PhotoCounter).
+  - Flechas ‹ › solo desde sm: (en celular se desliza con el dedo).
+  - Lightbox: portal en <body>, z-[70], fondo negro, bloquea el scroll de fondo,
+    Esc cierra, ← → cambian de foto, y al cerrar devuelve el índice final al
+    detalle. Usa fotos de 1400px (IMG_FULL); el detalle usa 1000px (IMG_DETAIL)
+    para cargar más rápido con datos móviles.
+
+LIMITACIONES CONOCIDAS / IDEAS FUTURAS
+  - El botón "atrás" de Android sale de la página del producto en vez de cerrar
+    el visor (HashRouter: habría que manejar el historial con cuidado).
+  - El botón de WhatsApp no es sticky en celular (se puede hacer: fixed bottom).
+  - No hay zoom por pellizco dentro del visor.
+  - No se pudo probar en un teléfono real: revisar con npm run dev + modo móvil
+    del navegador antes de publicar.

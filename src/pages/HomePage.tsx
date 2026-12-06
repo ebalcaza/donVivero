@@ -12,6 +12,9 @@ import { usePagination } from '../hooks/usePagination';
  * Ventana principal: todos los productos en cards, filtrables por tipo
  * (desde el navbar lateral o los chips), búsqueda y orden. Los filtros viven
  * en la URL (#/?categoria=&q=&orden=) para poder compartir o recargar la vista.
+ *
+ * Celular (fix4): el buscador y el selector de orden ocupan todo el ancho
+ * (buscador flexible, orden a su tamaño) y los chips son más altos para tocarlos.
  */
 export function HomePage() {
   const { catalog, tree } = useCatalog();
@@ -78,13 +81,16 @@ export function HomePage() {
               {path.map((c) => (
                 <span key={c.id} className="flex items-center gap-1">
                   ›
-                  <Link key={c.id} to={`/?categoria=${c.id}`} className="btn-ghost shrink-0 rounded-full px-3 py-1.5"></Link>
+                  <Link to={`/?categoria=${c.id}`} className="hover:text-primary">
+                    {c.nombre}
+                  </Link>
                 </span>
               ))}
             </nav>
           )}
         </div>
-                <div className="flex w-full gap-2 sm:w-auto">
+        {/* Buscador + orden: en celular ocupan todo el ancho; min-w-0 evita que desborden. */}
+        <div className="flex w-full gap-2 sm:w-auto">
           <form onSubmit={onSearch} className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
             <input
               className="input pl-9"
@@ -114,7 +120,9 @@ export function HomePage() {
       {chips.length > 0 && (
         <div className="mb-5 flex gap-2 overflow-x-auto pb-1">
           {chips.map((c) => (
-            <Link key={c.id} to={`/?categoria=${c.id}`} className="btn-ghost shrink-0 rounded-full px-3 py-1.5"></Link>
+            <Link key={c.id} to={`/?categoria=${c.id}`} className="btn-ghost shrink-0 rounded-full px-3 py-1.5">
+              {c.nombre}
+            </Link>
           ))}
         </div>
       )}

@@ -28,6 +28,10 @@ function pageWindow(page: number, totalPages: number): (number | '…')[] {
 /**
  * Paginador único usado por todas las listas (requisito: "todas las listas
  * paginadas y con la opción de elegir la cantidad de elementos por página").
+ *
+ * Celular (fix4): hasta 9 elementos en una fila no entraban y se desordenaba.
+ * Ahora en celular se muestra "‹ Anterior · 2 / 5 · Siguiente ›" (botones más
+ * grandes) y la ventana de números solo aparece desde `sm:` (tablet en adelante).
  */
 export function Pagination({
   page,
@@ -76,7 +80,7 @@ export function Pagination({
     );
   }
 
-    return (
+  return (
     <nav className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between" aria-label="Paginación">
       <label className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted">
         Mostrar

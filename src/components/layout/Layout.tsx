@@ -10,6 +10,9 @@ import { TopNavbar } from './TopNavbar';
  * Estructura común de todas las páginas: navbar superior + lateral + contenido.
  * Mientras el catálogo se descarga muestra un spinner, y si falla, el error;
  * así las páginas hijas pueden asumir que `catalog` ya existe.
+ *
+ * Celular (fix4): min-h-dvh (altura real visible, sin contar la barra del
+ * navegador) y márgenes laterales más chicos (px-3) para aprovechar el ancho.
  */
 export function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);

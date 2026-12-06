@@ -65,8 +65,14 @@ export function cloudinaryUrl(url: string, width: number): string {
   return hasTransform ? url : `${prefix}f_auto,q_auto,w_${width}/${rest}`;
 }
 
-/** Tamaños pedidos a Cloudinary: miniatura (cards) y grande (detalle). */
+/**
+ * Tamaños pedidos a Cloudinary:
+ *  - IMG_THUMB:  miniatura (cards del listado).
+ *  - IMG_DETAIL: galería del detalle del producto (fix4: más liviana en celular).
+ *  - IMG_FULL:   visor a pantalla completa (Lightbox).
+ */
 export const IMG_THUMB = 600;
+export const IMG_DETAIL = 1000;
 export const IMG_FULL = 1400;
 
 /** Imagen genérica para productos sin fotos. */
@@ -78,9 +84,10 @@ export function productImage(images: string[], index = 0, width = IMG_THUMB): st
   return img ? cloudinaryUrl(assetUrl(img), width) : PLACEHOLDER_IMAGE;
 }
 
-/** Tamaño de las fotos de la galería del detalle (más liviano que el visor). */
-export const IMG_DETAIL = 1000;
-/** Todas las fotos de un producto ya resueltas (o una sola genérica si no tiene). */
+/**
+ * Todas las fotos de un producto ya resueltas (o una sola genérica si no tiene).
+ * Las usa la galería (components/ImageGallery.tsx).
+ */
 export function productImages(images: string[], width = IMG_THUMB): string[] {
   return images.length ? images.map((_, i) => productImage(images, i, width)) : [PLACEHOLDER_IMAGE];
 }

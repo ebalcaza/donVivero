@@ -21,8 +21,9 @@ function whatsappUrl(numero: string, p: Product): string | null {
 }
 
 /**
- * Detalle de un producto: galería deslizable con indicadores (sin miniaturas),
- * visor a pantalla completa al tocar la foto, favoritos y compra por WhatsApp.
+ * Detalle de un producto: galería deslizable con indicadores (sin miniaturas,
+ * fix4), visor a pantalla completa al tocar la foto, favoritos y compra por
+ * WhatsApp. La galería y el visor están en components/ImageGallery.tsx.
  */
 export function ProductDetailPage() {
   const id = Number(useParams().id);
