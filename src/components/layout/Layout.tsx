@@ -17,11 +17,11 @@ export function Layout() {
   const { catalog, loading, error } = useCatalog();
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <TopNavbar onMenuClick={() => setSidebarOpen(true)} />
       <Sidebar open={sidebarOpen} onClose={closeSidebar} />
       <DraftBanner />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-4 sm:px-4 sm:py-6">
         {loading ? <Spinner /> : error ? <ErrorMessage message={error} /> : <Outlet />}
       </main>
       <footer className="py-6 text-center text-xs text-muted">

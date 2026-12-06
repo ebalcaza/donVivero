@@ -9,6 +9,7 @@ import { HeartIcon } from './Icons';
  * Card de la ventana principal: hace hincapié en la fotografía y muestra
  * poca información (título y precio), según los requisitos.
  * El corazón de la esquina agrega/quita de favoritos sin abrir el producto.
+ * Los tamaños de texto y espacios son más chicos en celular (2 columnas).
  */
 export function ProductCard({ product, actions }: { product: Product; actions?: ReactNode }) {
   const { isFavorite, toggle } = useFavorites();
@@ -25,10 +26,12 @@ export function ProductCard({ product, actions }: { product: Product; actions?: 
           onError={(e) => (e.currentTarget.src = PLACEHOLDER_IMAGE)}
         />
         {/* Degradé inferior para que el texto sobre la foto sea legible. */}
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-3 text-white">
-          <h3 className="line-clamp-2 text-sm font-semibold drop-shadow sm:text-base">{product.titulo}</h3>
-          <p className="text-lg font-bold drop-shadow">{formatPrice(product.precio)}</p>
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/75 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-2 text-white sm:p-3">
+          <h3 className="line-clamp-2 break-words text-[13px] font-semibold leading-tight drop-shadow sm:text-base">
+            {product.titulo}
+          </h3>
+          <p className="text-base font-bold drop-shadow sm:text-lg">{formatPrice(product.precio)}</p>
         </div>
         {!product.disponible && (
           <span className="badge absolute left-2 top-2 bg-black/70 text-white">No disponible</span>
@@ -36,7 +39,7 @@ export function ProductCard({ product, actions }: { product: Product; actions?: 
       </Link>
       {/* Fuera del <Link> para que el clic no navegue al detalle. */}
       <button
-        className={`absolute right-2 top-2 rounded-full bg-black/50 p-1.5 transition hover:bg-black/70 ${
+        className={`absolute right-1.5 top-1.5 rounded-full bg-black/50 p-2 transition hover:bg-black/70 sm:right-2 sm:top-2 ${
           fav ? 'text-rose-400' : 'text-white'
         }`}
         onClick={() => toggle(product.id)}
@@ -52,5 +55,5 @@ export function ProductCard({ product, actions }: { product: Product; actions?: 
 }
 
 export function ProductGrid({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">{children}</div>;
+  return <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">{children}</div>;
 }

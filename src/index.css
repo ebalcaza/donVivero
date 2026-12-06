@@ -113,14 +113,25 @@
   --c-success: 187 247 208;
 }
 
-/* Fondo degradé para dar profundidad (requisito de estilos). */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   color: rgb(var(--c-text));
   background-color: rgb(var(--c-bg-via));
-  background-image: linear-gradient(135deg, rgb(var(--c-bg-from)), rgb(var(--c-bg-via)) 50%, rgb(var(--c-bg-to)));
-  background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Degradé en una capa fija propia: "background-attachment: fixed" falla en iOS Safari. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(135deg, rgb(var(--c-bg-from)), rgb(var(--c-bg-via)) 50%, rgb(var(--c-bg-to)));
 }
 
 /* Componentes reutilizables: un único lugar para el estilo de botones, etc. */
@@ -129,9 +140,18 @@ body {
     @apply rounded-2xl border border-line/60 shadow-soft;
     background-image: linear-gradient(160deg, rgb(var(--c-surface)), rgb(var(--c-surface-alt)));
   }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition
+    .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition sm:py-2
       disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60;
+  }
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl transition hover:bg-surface/70 sm:h-9 sm:w-9
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60;
+  }
+  .input {
+    /* 16px en celular: evita el zoom automático de iOS al enfocar el campo. */
+    @apply w-full rounded-xl border border-line bg-surface/80 px-3 py-2 text-base text-content placeholder:text-muted
+      focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 sm:text-sm;
   }
   .btn-primary {
     @apply btn text-primary-contrast shadow-soft hover:brightness-110;
@@ -142,14 +162,6 @@ body {
   }
   .btn-danger {
     @apply btn bg-danger text-white hover:brightness-110;
-  }
-  .btn-icon {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-xl transition hover:bg-surface/70
-      focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60;
-  }
-  .input {
-    @apply w-full rounded-xl border border-line bg-surface/80 px-3 py-2 text-sm text-content placeholder:text-muted
-      focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30;
   }
   .label {
     @apply mb-1 block text-sm font-medium;

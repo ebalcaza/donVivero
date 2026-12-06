@@ -76,9 +76,9 @@ export function Pagination({
     );
   }
 
-  return (
-    <nav className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row" aria-label="Paginación">
-      <label className="flex items-center gap-2 text-sm text-muted">
+    return (
+    <nav className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between" aria-label="Paginación">
+      <label className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted">
         Mostrar
         <select
           className="input w-auto py-1"
@@ -94,19 +94,26 @@ export function Pagination({
         por página · {total} en total
       </label>
 
-      <div className="flex flex-wrap items-center gap-1">
-        <button className="btn-ghost px-3 py-1" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
-          ‹ <span className="hidden sm:inline">Anterior</span>
+      <div className="flex items-center gap-1">
+        <button className="btn-ghost px-4 py-2 sm:px-3 sm:py-1" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
+          ‹ Anterior
         </button>
+
+        {/* Celular: solo "2 / 5". */}
+        <span className="px-3 text-sm tabular-nums sm:hidden" aria-current="page">
+          {page} / {Math.max(totalPages, 1)}
+        </span>
+
+        {/* Pantallas grandes: ventana de números. */}
         {pageWindow(page, totalPages).map((p, i) =>
           p === '…' ? (
-            <span key={`gap-${i}`} className="px-2 text-muted">
+            <span key={`gap-${i}`} className="hidden px-2 text-muted sm:inline">
               …
             </span>
           ) : (
             <button
               key={p}
-              className={p === page ? 'btn-primary px-3 py-1' : 'btn-ghost px-3 py-1'}
+              className={`hidden px-3 py-1 sm:inline-flex ${p === page ? 'btn-primary' : 'btn-ghost'}`}
               aria-current={p === page ? 'page' : undefined}
               onClick={() => onPageChange(p)}
             >
@@ -114,12 +121,13 @@ export function Pagination({
             </button>
           ),
         )}
+
         <button
-          className="btn-ghost px-3 py-1"
+          className="btn-ghost px-4 py-2 sm:px-3 sm:py-1"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
         >
-          <span className="hidden sm:inline">Siguiente</span> ›
+          Siguiente ›
         </button>
       </div>
     </nav>

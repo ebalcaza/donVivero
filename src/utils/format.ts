@@ -77,3 +77,10 @@ export function productImage(images: string[], index = 0, width = IMG_THUMB): st
   const img = images[index] ?? images[0];
   return img ? cloudinaryUrl(assetUrl(img), width) : PLACEHOLDER_IMAGE;
 }
+
+/** Tamaño de las fotos de la galería del detalle (más liviano que el visor). */
+export const IMG_DETAIL = 1000;
+/** Todas las fotos de un producto ya resueltas (o una sola genérica si no tiene). */
+export function productImages(images: string[], width = IMG_THUMB): string[] {
+  return images.length ? images.map((_, i) => productImage(images, i, width)) : [PLACEHOLDER_IMAGE];
+}

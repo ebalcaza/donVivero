@@ -78,27 +78,26 @@ export function HomePage() {
               {path.map((c) => (
                 <span key={c.id} className="flex items-center gap-1">
                   ›
-                  <Link to={`/?categoria=${c.id}`} className="hover:text-primary">
-                    {c.nombre}
-                  </Link>
+                  <Link key={c.id} to={`/?categoria=${c.id}`} className="btn-ghost shrink-0 rounded-full px-3 py-1.5"></Link>
                 </span>
               ))}
             </nav>
           )}
         </div>
-        <div className="flex gap-2">
-          <form onSubmit={onSearch} className="relative flex-1 sm:w-64">
+                <div className="flex w-full gap-2 sm:w-auto">
+          <form onSubmit={onSearch} className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
             <input
               className="input pl-9"
               placeholder="Buscar productos..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               aria-label="Buscar productos"
+              enterKeyHint="search"
             />
             <SearchIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           </form>
           <select
-            className="input w-auto"
+            className="input w-auto shrink-0"
             value={orden}
             onChange={(e) => updateParam('orden', e.target.value === 'recientes' ? undefined : e.target.value)}
             aria-label="Ordenar por"
@@ -115,9 +114,7 @@ export function HomePage() {
       {chips.length > 0 && (
         <div className="mb-5 flex gap-2 overflow-x-auto pb-1">
           {chips.map((c) => (
-            <Link key={c.id} to={`/?categoria=${c.id}`} className="btn-ghost shrink-0 rounded-full px-3 py-1">
-              {c.nombre}
-            </Link>
+            <Link key={c.id} to={`/?categoria=${c.id}`} className="btn-ghost shrink-0 rounded-full px-3 py-1.5"></Link>
           ))}
         </div>
       )}

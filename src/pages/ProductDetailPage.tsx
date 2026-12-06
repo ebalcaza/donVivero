@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../components/Feedback';
 import { HeartIcon, WhatsAppIcon } from '../components/Icons';
+import { ImageCarousel, Lightbox, PhotoCounter, PhotoDots } from '../components/ImageGallery';
 import { useCatalog } from '../context/CatalogContext';
 import { useFavorites } from '../context/FavoritesContext';
 import { useModal } from '../context/ModalContext';
 import { categoryPath } from '../data/queries';
 import type { Product } from '../types';
-import { formatPrice, IMG_FULL, IMG_THUMB, PLACEHOLDER_IMAGE, productImage } from '../utils/format';
+import { formatPrice, IMG_DETAIL, IMG_FULL, productImages } from '../utils/format';
 
 /** Mensaje pre-cargado que recibe el vendedor (igual que en tiendaVirtual). */
 function purchaseMessage(p: Product): string {
@@ -19,23 +20,31 @@ function whatsappUrl(numero: string, p: Product): string | null {
   return numero ? `https://wa.me/${numero}?text=${encodeURIComponent(purchaseMessage(p))}` : null;
 }
 
-/** Detalle de un producto: galería, datos, favoritos y compra por WhatsApp. */
+/**
+ * Detalle de un producto: galería deslizable con indicadores (sin miniaturas),
+ * visor a pantalla completa al tocar la foto, favoritos y compra por WhatsApp.
+ */
 export function ProductDetailPage() {
   const id = Number(useParams().id);
   const { catalog } = useCatalog();
   const { isFavorite, toggle } = useFavorites();
   const { notify } = useModal();
   const [selected, setSelected] = useState(0);
+  const [zoomOpen, setZoomOpen] = useState(false);
 
   const product = catalog!.productos.find((p) => p.id === id);
   const path = useMemo(
     () => (product ? categoryPath(catalog!.categorias, product.categoriaId) : []),
     [catalog, product],
   );
+  // Fotos en tamaño medio para el detalle y en tamaño grande para el visor.
+  const photos = useMemo(() => productImages(product?.imagenes ?? [], IMG_DETAIL), [product]);
+  const photosFull = useMemo(() => productImages(product?.imagenes ?? [], IMG_FULL), [product]);
 
-  // Al pasar de un producto a otro, volver a la primera foto.
+  // Al pasar de un producto a otro, volver a la primera foto y cerrar el visor.
   useEffect(() => {
     setSelected(0);
+    setZoomOpen(false);
   }, [id]);
 
   if (!product) {
@@ -62,37 +71,26 @@ export function ProductDetailPage() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      {/* Galería */}
-      <div>
-        <div className="card overflow-hidden">
-          <img
-            src={productImage(product.imagenes, selected, IMG_FULL)}
-            alt={product.titulo}
-            className="aspect-square w-full object-cover"
-            onError={(e) => (e.currentTarget.src = PLACEHOLDER_IMAGE)}
-          />
-        </div>
-        {product.imagenes.length > 1 && (
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-            {product.imagenes.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setSelected(i)}
-                className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 sm:h-20 sm:w-20 ${
-                  i === selected ? 'border-primary' : 'border-transparent opacity-70 hover:opacity-100'
-                }`}
-                aria-label={`Ver foto ${i + 1}`}
-              >
-                <img src={productImage(product.imagenes, i, IMG_THUMB)} alt="" className="h-full w-full object-cover" />
-              </button>
-            ))}
-          </div>
-        )}
+    <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+      {/* Galería: desliza con el dedo; tocar la foto abre el visor. */}
+      <div className="card overflow-hidden">
+        <ImageCarousel
+          key={product.id}
+          images={photos}
+          alt={product.titulo}
+          index={selected}
+          onIndexChange={setSelected}
+          onSlideClick={() => setZoomOpen(true)}
+          slideClassName="aspect-square"
+          imgClassName="h-full w-full object-cover"
+        >
+          <PhotoCounter index={selected} count={photos.length} />
+          <PhotoDots count={photos.length} index={selected} onSelect={setSelected} />
+        </ImageCarousel>
       </div>
 
       {/* Información */}
-      <div className="card flex flex-col gap-4 p-5 sm:p-6">
+      <div className="card flex flex-col gap-4 p-4 sm:p-6">
         {path.length > 0 && (
           <nav className="flex flex-wrap gap-1 text-sm text-muted">
             {path.map((c, i) => (
@@ -105,7 +103,7 @@ export function ProductDetailPage() {
             ))}
           </nav>
         )}
-        <h1 className="text-2xl font-bold sm:text-3xl">{product.titulo}</h1>
+        <h1 className="break-words text-2xl font-bold sm:text-3xl">{product.titulo}</h1>
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-3xl font-extrabold text-primary">{formatPrice(product.precio)}</span>
           {!product.disponible && <span className="badge bg-danger/15 text-danger">No disponible</span>}
@@ -122,7 +120,7 @@ export function ProductDetailPage() {
           </button>
         </div>
 
-        <p className="whitespace-pre-line leading-relaxed text-content/90">{product.descripcion}</p>
+        <p className="whitespace-pre-line break-words leading-relaxed text-content/90">{product.descripcion}</p>
 
         {/* Compra: WhatsApp con el único vendedor. */}
         <div className="mt-auto border-t border-line/60 pt-4">
@@ -144,6 +142,18 @@ export function ProductDetailPage() {
           )}
         </div>
       </div>
+
+      {zoomOpen && (
+        <Lightbox
+          images={photosFull}
+          alt={product.titulo}
+          startIndex={selected}
+          onClose={(last) => {
+            setSelected(last);
+            setZoomOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }
