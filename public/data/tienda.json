@@ -1,9 +1,9 @@
 {
   "version": 1,
   "config": {
-    "nombreTienda": "DonVivero",
+    "nombreTienda": "Vivero Los Zorzales",
     "whatsappNumero": "5491123674348",
-    "logoUrl": "logo.svg",
+    "logoUrl": "https://res.cloudinary.com/hkmwgxev/image/upload/v1796868877/lz1.webp",
     "bienvenida": "Elegí tu producto y coordiná la compra por WhatsApp con nuestro vendedor."
   },
   "categorias": [
@@ -61,7 +61,7 @@
       "disponible": true,
       "categoriaId": 7,
       "imagenes": [
-        "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007895/viv3.jpg",
+        
         "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007260/IMG_20261129_200304_695.webp",
         "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007388/IMG_20261129_200321_381.webp",
         "https://res.cloudinary.com/hkmwgxev/image/upload/v1796007391/IMG_20261129_200317_421.webp",
